@@ -205,7 +205,12 @@ export const ListeningSession: React.FC<ListeningSessionProps> = ({
       const scorePercent = Math.round((correctCount / totalTasks) * 100);
       setIsFinished(true);
       try {
-        confetti({ particleCount: 75, spread: 65, origin: { y: 0.6 } });
+        confetti({
+          particleCount: 80,
+          spread: 70,
+          origin: { y: 0.6 },
+          colors: ["#DC2626", "#F59E0B", "#FDE047", "#0F766E", "#FCA5A5"],
+        });
       } catch {
         // Ignore
       }

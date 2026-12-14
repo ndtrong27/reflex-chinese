@@ -1,14 +1,5 @@
-<svg width="64" height="64" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <linearGradient id="bg" x1="6" y1="4" x2="42" y2="44" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#22C55E"/>
-      <stop offset="100%" stop-color="#16A34A"/>
-    </linearGradient>
-    <linearGradient id="bolt" x1="18" y1="11" x2="31" y2="35" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FFFFFF"/>
-      <stop offset="100%" stop-color="#FEF08A"/>
-    </linearGradient>
-  </defs>
-  <path d="M24 4C12.954 4 4 12.1 4 22.1C4 26.8 6 31.1 9.3 34.3L7.2 42.3C7 43.1 7.8 43.8 8.6 43.4L16.4 39.7C18.8 40.4 21.3 40.8 24 40.8C35.046 40.8 44 32.7 44 22.7C44 12.1 35.046 4 24 4Z" fill="url(#bg)"/>
-  <path d="M26.8 11.2L16.4 24.4H23.2L21.1 33.8L31.6 20.4H24.7L26.8 11.2Z" fill="url(#bolt)"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <rect x="3" y="3" width="42" height="42" rx="9" fill="#B91C1C" stroke="#F59E0B" stroke-width="2.5"/>
+  <rect x="7.5" y="7.5" width="33" height="33" rx="5" stroke="rgba(254,240,138,0.6)" stroke-width="1.2"/>
+  <path d="M27.2 11.5L16.8 24.8H23.4L21.2 36.2L31.6 22.8H25L27.2 11.5Z" fill="#FFFDF5"/>
 </svg>

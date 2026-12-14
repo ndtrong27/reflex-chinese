@@ -4,53 +4,53 @@
 
 @layer base {
   :root {
-    /* ReflexChinese: Seoul Royal Blue & Clean Hanji Paper (Light Mode Default) */
-    --background: #f8faff;
-    --foreground: #171923;
-    --surface: #ffffff;
-    --surface-muted: #f0f4fc;
-    --border-soft: #dce5f5;
-    --border-strong: #c2d1ec;
+    /* ReflexChinese: Guochao Cinnabar Red, Imperial Gold & Xuan Paper (Light Mode Default) */
+    --background: #fbf5e9;
+    --foreground: #1c1412;
+    --surface: #fffdf8;
+    --surface-muted: #f5ecdc;
+    --border-soft: #e6d6bf;
+    --border-strong: #d4bc9b;
 
     /* Brand & Learning Semantic Tokens */
-    --brand-primary: #dc2626;
-    --brand-primary-dark: #b91c1c;
-    --brand-primary-light: #dbeafe;
-    --brand-amber: #f59e0b;
-    --brand-amber-dark: #d97706;
+    --brand-primary: #c41e3a;
+    --brand-primary-dark: #991b1b;
+    --brand-primary-light: #fee2e2;
+    --brand-amber: #d97706;
+    --brand-amber-dark: #b45309;
     --brand-amber-light: #fef3c7;
-    --brand-sky: #0ea5e9;
-    --brand-sky-dark: #0284c7;
-    --brand-sky-light: #e0f2fe;
-    --text-muted: #525d73;
+    --brand-sky: #0f766e;
+    --brand-sky-dark: #115e59;
+    --brand-sky-light: #ccfbf1;
+    --text-muted: #615049;
   }
 
-  /* Seoul Midnight Indigo (Dark Mode) */
+  /* Sumi Ink & Imperial Lacquer (Dark Mode) */
   :root[data-theme="dark"],
   :root.dark {
-    --background: #0e131f;
-    --foreground: #f8fafc;
-    --surface: #161e2e;
-    --surface-muted: #1f2a40;
-    --border-soft: #2b3a57;
-    --border-strong: #3b4e73;
+    --background: #140f0f;
+    --foreground: #faf5ef;
+    --surface: #1f1717;
+    --surface-muted: #2a1f1f;
+    --border-soft: #3d2c2c;
+    --border-strong: #543b3b;
 
-    --brand-primary: #3b82f6;
+    --brand-primary: #ef4444;
     --brand-primary-dark: #dc2626;
-    --brand-primary-light: rgba(59, 130, 246, 0.16);
+    --brand-primary-light: rgba(239, 68, 68, 0.18);
     --brand-amber: #fbbf24;
     --brand-amber-dark: #d97706;
-    --brand-amber-light: rgba(245, 158, 11, 0.16);
-    --brand-sky: #38bdf8;
-    --brand-sky-dark: #0284c7;
-    --brand-sky-light: rgba(14, 165, 233, 0.16);
-    --text-muted: #94a3b8;
+    --brand-amber-light: rgba(245, 158, 11, 0.18);
+    --brand-sky: #2dd4bf;
+    --brand-sky-dark: #0d9488;
+    --brand-sky-light: rgba(15, 118, 110, 0.2);
+    --text-muted: #b5a39c;
   }
 
   body {
     background-color: var(--background);
     color: var(--foreground);
-    font-family: var(--font-plus-jakarta), var(--font-noto-sc), "Apple SD Gothic Neo", "Malgun Gothic", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-family: var(--font-plus-jakarta), var(--font-noto-sc), "PingFang SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     min-height: 100vh;
     overflow-x: hidden;
     transition: background-color 0.25s ease, color 0.25s ease;
@@ -58,89 +58,117 @@
 }
 
 .font-zh {
-  font-family: var(--font-noto-sc), "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  font-family: var(--font-noto-sc), "PingFang SC", "Microsoft YaHei", sans-serif;
 }
 
-/* Crisp Hanji & Seoul Blue Canvas */
+/* Traditional Xuan Paper (宣纸) & Chinese Key Lattice (回纹) Canvas */
 .kun-ocean-canvas {
-  background-color: #f8faff;
+  background-color: #fbf5e9;
   background-image:
-    radial-gradient(ellipse 65% 35% at 10% -5%, rgba(254, 243, 199, 0.45) 0%, transparent 65%),
-    radial-gradient(ellipse 60% 35% at 92% 0%, rgba(219, 234, 254, 0.7) 0%, transparent 65%);
+    radial-gradient(ellipse 65% 35% at 10% -5%, rgba(254, 243, 199, 0.65) 0%, transparent 65%),
+    radial-gradient(ellipse 60% 35% at 92% 0%, rgba(254, 226, 226, 0.62) 0%, transparent 65%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23991b1b' stroke-opacity='0.075' stroke-width='1.1'%3E%3Cpath d='M6 6h52v52H6z M14 14h36v36H14z M22 22h20v20H22z'/%3E%3Cpath d='M6 32h8 M50 32h8 M32 6v8 M32 50v8' stroke='%23b45309' stroke-opacity='0.09'/%3E%3C/g%3E%3C/svg%3E");
 }
 
 :is(.dark, [data-theme="dark"]) .kun-ocean-canvas {
-  background-color: #0e131f;
+  background-color: #140f0f;
   background-image:
-    radial-gradient(ellipse 60% 35% at 12% -5%, rgba(37, 99, 235, 0.14) 0%, transparent 65%),
-    radial-gradient(ellipse 55% 35% at 90% 0%, rgba(245, 158, 11, 0.08) 0%, transparent 65%);
+    radial-gradient(ellipse 60% 35% at 12% -5%, rgba(185, 28, 28, 0.16) 0%, transparent 65%),
+    radial-gradient(ellipse 55% 35% at 90% 0%, rgba(217, 119, 6, 0.11) 0%, transparent 65%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23fbbf24' stroke-opacity='0.06' stroke-width='1'%3E%3Cpath d='M6 6h52v52H6z M14 14h36v36H14z'/%3E%3C/g%3E%3C/svg%3E");
 }
 
-/* Crisp Gamified Top Header */
+/* Imperial Cinnabar & Gold Double-Line Top Header */
 .kun-floating-header {
-  background: rgba(255, 255, 255, 0.96);
+  background: rgba(255, 252, 245, 0.96);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border-bottom: 2px solid #dce5f5;
-  box-shadow: 0 2px 10px -4px rgba(23, 25, 35, 0.06);
+  border-bottom: 3px solid #b91c1c;
+  box-shadow: 0 2px 0 #d4af37, 0 6px 16px -6px rgba(153, 27, 27, 0.14);
   transition: background-color 0.25s ease, border-color 0.25s ease;
 }
 
 :is(.dark, [data-theme="dark"]) .kun-floating-header {
-  background: rgba(18, 25, 40, 0.96);
-  border-bottom: 2px solid #2b3a57;
-  box-shadow: 0 4px 16px -6px rgba(0, 0, 0, 0.45);
+  background: rgba(24, 17, 17, 0.96);
+  border-bottom: 3px solid #dc2626;
+  box-shadow: 0 2px 0 rgba(212, 175, 55, 0.45), 0 6px 18px -6px rgba(0, 0, 0, 0.6);
 }
 
-/* Tactile Gamified Panel */
+/* Guochao Xuan Panel with Subtle Imperial Gold Corner Brackets */
 .glass-panel {
-  background: #ffffff;
-  border: 2px solid #dce5f5;
-  box-shadow: 0 4px 0 #dce5f5, 0 10px 24px -12px rgba(23, 25, 35, 0.08);
+  background-color: #fffdf8;
+  background-image:
+    linear-gradient(#d4af37, #d4af37), linear-gradient(#d4af37, #d4af37),
+    linear-gradient(#d4af37, #d4af37), linear-gradient(#d4af37, #d4af37),
+    linear-gradient(#d4af37, #d4af37), linear-gradient(#d4af37, #d4af37),
+    linear-gradient(#d4af37, #d4af37), linear-gradient(#d4af37, #d4af37);
+  background-repeat: no-repeat;
+  background-size: 14px 2px, 2px 14px, 14px 2px, 2px 14px, 14px 2px, 2px 14px, 14px 2px, 2px 14px;
+  background-position: 8px 8px, 8px 8px, calc(100% - 8px) 8px, calc(100% - 8px) 8px, 8px calc(100% - 8px), 8px calc(100% - 8px), calc(100% - 8px) calc(100% - 8px), calc(100% - 8px) calc(100% - 8px);
+  border: 2px solid #e6d6bf;
+  border-top: 3px solid #c41e3a;
+  box-shadow: 0 4px 0 #e6d6bf, 0 10px 24px -12px rgba(28, 20, 18, 0.1);
   transition: background-color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
 }
 
 :is(.dark, [data-theme="dark"]) .glass-panel {
-  background: #161e2e;
-  border: 2px solid #2b3a57;
-  box-shadow: 0 4px 0 #090d16, 0 12px 28px -12px rgba(0, 0, 0, 0.5);
+  background-color: #1f1717;
+  border: 2px solid #3d2c2c;
+  border-top: 3px solid #dc2626;
+  box-shadow: 0 4px 0 #0a0707, 0 12px 28px -12px rgba(0, 0, 0, 0.6);
 }
 
-/* Tactile Gamified Card */
+/* Guochao Xuan Card with Gold Corner Ornaments */
 .glass-card {
-  background: #ffffff;
-  border: 2px solid #dce5f5;
-  box-shadow: 0 4px 0 #dce5f5;
+  background-color: #fffdf8;
+  background-image:
+    linear-gradient(rgba(212, 175, 55, 0.75), rgba(212, 175, 55, 0.75)),
+    linear-gradient(rgba(212, 175, 55, 0.75), rgba(212, 175, 55, 0.75)),
+    linear-gradient(rgba(212, 175, 55, 0.75), rgba(212, 175, 55, 0.75)),
+    linear-gradient(rgba(212, 175, 55, 0.75), rgba(212, 175, 55, 0.75));
+  background-repeat: no-repeat;
+  background-size: 10px 2px, 2px 10px, 10px 2px, 2px 10px;
+  background-position: 6px 6px, 6px 6px, calc(100% - 6px) 6px, calc(100% - 6px) 6px;
+  border: 2px solid #e6d6bf;
+  border-top: 3px solid rgba(196, 30, 58, 0.72);
+  box-shadow: 0 4px 0 #e6d6bf;
   transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 :is(.dark, [data-theme="dark"]) .glass-card {
-  background: #161e2e;
-  border: 2px solid #2b3a57;
-  box-shadow: 0 4px 0 #090d16;
+  background-color: #1f1717;
+  border: 2px solid #3d2c2c;
+  border-top: 3px solid rgba(220, 38, 38, 0.7);
+  box-shadow: 0 4px 0 #0a0707;
 }
 
 .glass-card:hover {
-  border-color: #93c5fd;
-  box-shadow: 0 6px 0 #bfdbfe, 0 12px 24px -10px rgba(37, 99, 235, 0.14);
+  border-color: #c41e3a;
+  box-shadow: 0 6px 0 #fde68a, 0 12px 24px -10px rgba(196, 30, 58, 0.18);
 }
 
 :is(.dark, [data-theme="dark"]) .glass-card:hover {
-  border-color: rgba(59, 130, 246, 0.5);
-  box-shadow: 0 6px 0 #090d16, 0 12px 24px -10px rgba(37, 99, 235, 0.25);
+  border-color: rgba(239, 68, 68, 0.65);
+  box-shadow: 0 6px 0 #0a0707, 0 12px 24px -10px rgba(220, 38, 38, 0.28);
 }
 
-/* Rich Seoul Cobalt Featured Card */
+/* Imperial Cinnabar Lacquer & Gold Featured Card */
 .glass-navy-card {
-  background: linear-gradient(135deg, #b91c1c 0%, #dc2626 55%, #4f46e5 100%);
-  border: 2px solid #1e40af;
-  box-shadow: 0 4px 0 #1e3a8a, 0 14px 28px -10px rgba(29, 78, 216, 0.34);
+  background-color: #991b1b;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23fde047' stroke-opacity='0.09' stroke-width='1'%3E%3Cpath d='M6 6h44v44H6z M14 14h28v28H14z'/%3E%3C/g%3E%3C/svg%3E"),
+    linear-gradient(135deg, #991b1b 0%, #b91c1c 55%, #7f1d1d 100%);
+  border: 2px solid #d4af37;
+  box-shadow: 0 4px 0 #450a0a, 0 14px 28px -10px rgba(153, 27, 27, 0.42);
 }
 
 :is(.dark, [data-theme="dark"]) .glass-navy-card {
-  background: linear-gradient(135deg, #1e3a8a 0%, #b91c1c 55%, #3730a3 100%);
-  border: 2px solid rgba(96, 165, 250, 0.35);
-  box-shadow: 0 4px 0 #172554, 0 16px 32px -10px rgba(0, 0, 0, 0.55);
+  background-color: #7f1d1d;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23fde047' stroke-opacity='0.08' stroke-width='1'%3E%3Cpath d='M6 6h44v44H6z M14 14h28v28H14z'/%3E%3C/g%3E%3C/svg%3E"),
+    linear-gradient(135deg, #7f1d1d 0%, #991b1b 55%, #450a0a 100%);
+  border: 2px solid rgba(212, 175, 55, 0.6);
+  box-shadow: 0 4px 0 #260606, 0 16px 32px -10px rgba(0, 0, 0, 0.65);
 }
 
 /* Tactile 3D Gamified Buttons (Primary = Seoul Royal Blue) */
@@ -634,4 +662,23 @@
     opacity: 1;
     transform: translateX(0) scale(1);
   }
+}
+
+@keyframes culturalStampPop {
+  0% {
+    opacity: 0;
+    transform: scale(1.75) rotate(-14deg);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(0.92) rotate(-6deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(-6deg);
+  }
+}
+
+.cultural-stamp-pop {
+  animation: culturalStampPop 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }

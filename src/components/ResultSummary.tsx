@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { speakChinese } from "@/lib/speech";
+import { CulturalStamp } from "@/components/CulturalStamp";
 
 interface ResultSummaryProps {
   topicTitle: string;
@@ -77,8 +78,12 @@ export const ResultSummary: React.FC<ResultSummaryProps> = ({
 
   return (
     <div className="max-w-3xl mx-auto px-4 py-6 sm:py-8 animate-fade-in">
-      {/* Celebration Header (Gamified Style) */}
+      {/* Celebration Header (Traditional Chinese Yinzhang Seal) */}
       <div className="glass-panel rounded-3xl p-6 sm:p-8 text-center relative overflow-hidden mb-6">
+        <CulturalStamp
+          score={totalScore}
+          className="absolute top-4 right-4 sm:top-6 sm:right-6"
+        />
         <div className="w-16 h-16 rounded-2xl bg-[#F59E0B] border-b-4 border-[#D97706] mx-auto flex items-center justify-center shadow-md mb-4">
           <Trophy className="w-8 h-8 text-white" />
         </div>
