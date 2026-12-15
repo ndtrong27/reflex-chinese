@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://reflex-chinese.vercel.app";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://reflexchinese.vercel.app";
 const RECIPIENT_EMAIL = process.env.FEEDBACK_RECIPIENT_EMAIL || "trongtrobui@gmail.com";
 const N8N_FEEDBACK_WEBHOOK =
   process.env.N8N_FEEDBACK_WEBHOOK_URL ||

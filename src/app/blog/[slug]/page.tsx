@@ -5,7 +5,7 @@ import { getAllPosts, getPostBySlug } from "@/lib/blog";
 import { resolveBlogPracticeKit } from "@/data/blogPracticeMap";
 import { BlogDetailClient } from "@/components/BlogDetailClient";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://reflex-chinese.vercel.app";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://reflexchinese.vercel.app";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
