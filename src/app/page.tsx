@@ -51,11 +51,26 @@ import {
   ArrowRight,
 } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
+import { useAuth } from "@/context/AuthContext";
+import { markStudyPlanResourceCompleted } from "@/lib/studyPlanStorage";
+import {
+  EMPTY_USER_STATS,
+  createEmptyLearningProgress,
+  hasMeaningfulLearningProgress,
+  loadGuestLearningProgress,
+  saveGuestLearningProgress,
+  clearGuestLearningProgress,
+  fetchRemoteLearningProgress,
+  saveRemoteLearningProgress,
+  type UserLearningProgress,
+} from "@/lib/learningProgressStorage";
 
 const HSK_LEVELS: HskLevel[] = ["H1", "H2", "H3", "H4", "H5+"];
 
 export default function Home() {
   const { language, t } = useLanguage();
+  const { user, isLoading: isAuthLoading } = useAuth();
+  const prevUserIdRef = useRef<string | null>(null);
   const isEn = language === "en";
 
   // Active Skill Tab: null (Homepage 3 cards) | Reflex | Vocabulary | Listening
@@ -86,15 +101,7 @@ export default function Home() {
   const [isPricingOpen, setIsPricingOpen] = useState(false);
   const [isStatsOpen, setIsStatsOpen] = useState(false);
 
-  const [stats, setStats] = useState<UserStats>({
-    streakDays: 3,
-    totalSessionsCompleted: 4,
-    totalQuestionsAnswered: 20,
-    avgReactionTimeSeconds: 2.8,
-    trialDaysLeft: 6,
-    trialExpiresAt: "2026-10-23",
-    masteredPhrasesCount: 18,
-  });
+  const [stats, setStats] = useState<UserStats>(() => ({ ...EMPTY_USER_STATS }));
 
   const [history, setHistory] = useState<SessionResult[]>([]);
   const [bestTimes, setBestTimes] = useState<Record<string, number>>({});
@@ -147,35 +154,58 @@ export default function Home() {
             }
           }
         }
-
-        const savedStats = localStorage.getItem("reflex_zh_stats");
-        if (savedStats) setStats(JSON.parse(savedStats));
-
-        const savedHistory = localStorage.getItem("reflex_zh_history");
-        if (savedHistory) setHistory(JSON.parse(savedHistory));
-
-        const savedBestTimes = localStorage.getItem("reflex_zh_best_times");
-        if (savedBestTimes) setBestTimes(JSON.parse(savedBestTimes));
-
-        const savedSpeedLevel = localStorage.getItem("reflex_zh_speed_level") as ReflexSpeedLevel;
-        if (savedSpeedLevel) setSpeedLevel(savedSpeedLevel);
-
-        const savedCustomSec = localStorage.getItem("reflex_zh_custom_seconds");
-        if (savedCustomSec) setCustomSeconds(Number(savedCustomSec));
-
-        const savedTargetLevel = localStorage.getItem("reflex_zh_target_level") as HskLevel;
-        if (savedTargetLevel && HSK_LEVELS.includes(savedTargetLevel)) setTargetLevel(savedTargetLevel);
-
-        const savedVocab = localStorage.getItem("reflex_zh_vocab_progress");
-        if (savedVocab) setVocabProgress(JSON.parse(savedVocab));
-
-        const savedListening = localStorage.getItem("reflex_zh_listening_progress");
-        if (savedListening) setListeningProgress(JSON.parse(savedListening));
       } catch {
         // Fallback to default state
       }
     }
   }, []);
+  useEffect(() => {
+    if (isAuthLoading) return;
+    let cancelled = false;
+    const currentUserId = user?.id ?? null;
+    const wasSignedIn = prevUserIdRef.current !== null;
+    prevUserIdRef.current = currentUserId;
+
+    const applyProgress = (p: UserLearningProgress) => {
+      setStats(p.stats); setHistory(p.history); setBestTimes(p.bestTimes);
+      setVocabProgress(p.vocabProgress); setListeningProgress(p.listeningProgress);
+      setSpeedLevel(p.preferences.speedLevel); setCustomSeconds(p.preferences.customSeconds); setTargetLevel(p.preferences.targetLevel);
+    };
+
+    async function syncProgress() {
+      if (!currentUserId) {
+        if (wasSignedIn) {
+          setActiveTopic(null); setIsDrillActive(false); setCompletedResults(null);
+          setActiveVocabDeck(null); setActiveListeningDeck(null); setIsStatsOpen(false);
+        }
+        const guest = loadGuestLearningProgress();
+        if (!cancelled) applyProgress(guest ?? createEmptyLearningProgress());
+        return;
+      }
+      try {
+        const remote = await fetchRemoteLearningProgress(currentUserId);
+        if (cancelled) return;
+        if (remote) { applyProgress(remote); clearGuestLearningProgress(); }
+        else {
+          const guest = loadGuestLearningProgress();
+          if (guest && hasMeaningfulLearningProgress(guest)) {
+            const migrated = await saveRemoteLearningProgress(guest, currentUserId);
+            clearGuestLearningProgress();
+            if (!cancelled) applyProgress(migrated);
+          } else {
+            clearGuestLearningProgress();
+            if (!cancelled) applyProgress(createEmptyLearningProgress());
+          }
+        }
+      } catch (err) {
+        console.error("[ReflexChinese] Failed to load progress:", err);
+        if (!cancelled) applyProgress(createEmptyLearningProgress());
+      }
+    }
+    void syncProgress();
+    return () => { cancelled = true; };
+  }, [user?.id, isAuthLoading]);
+
 
   const handleSelectSkill = (skill: SkillTabId) => {
     setActiveSkill(skill);
@@ -217,72 +247,36 @@ export default function Home() {
     }
   };
 
-  const handleSpeedLevelChange = (level: ReflexSpeedLevel) => {
-    setSpeedLevel(level);
-    if (level !== "custom") {
-      setIsCustomPopoverOpen(false);
-    }
-    if (typeof window !== "undefined") {
-      try {
-        localStorage.setItem("reflex_zh_speed_level", level);
-      } catch {
-        // Ignore
-      }
-    }
-  };
-
-  const handleCustomSecondsChange = (seconds: number) => {
-    setCustomSeconds(seconds);
-    if (typeof window !== "undefined") {
-      try {
-        localStorage.setItem("reflex_zh_custom_seconds", String(seconds));
-      } catch {
-        // Ignore
-      }
-    }
-  };
-
-  const handleTargetLevelChange = (level: HskLevel) => {
-    setTargetLevel(level);
-    if (typeof window !== "undefined") {
-      try {
-        localStorage.setItem("reflex_zh_target_level", level);
-      } catch {
-        // Ignore
-      }
+  const persistLearningProgress = (overrides: {
+    stats?: UserStats; history?: SessionResult[]; bestTimes?: Record<string, number>;
+    vocabProgress?: VocabProgressMap; listeningProgress?: ListeningProgressMap;
+    speedLevel?: ReflexSpeedLevel; customSeconds?: number; targetLevel?: HskLevel;
+  }) => {
+    const nextProgress: UserLearningProgress = {
+      stats: overrides.stats ?? stats,
+      history: overrides.history ?? history,
+      bestTimes: overrides.bestTimes ?? bestTimes,
+      vocabProgress: overrides.vocabProgress ?? vocabProgress,
+      listeningProgress: overrides.listeningProgress ?? listeningProgress,
+      preferences: {
+        speedLevel: overrides.speedLevel ?? speedLevel,
+        customSeconds: overrides.customSeconds ?? customSeconds,
+        targetLevel: overrides.targetLevel ?? targetLevel,
+      },
+    };
+    if (user) {
+      void saveRemoteLearningProgress(nextProgress, user.id).catch((err) => console.error("[ReflexChinese] Save failed:", err));
+    } else {
+      saveGuestLearningProgress(nextProgress);
     }
   };
-
-  const saveStatsOnly = (newStats: UserStats) => {
-    setStats(newStats);
-    if (typeof window !== "undefined") {
-      try {
-        localStorage.setItem("reflex_zh_stats", JSON.stringify(newStats));
-      } catch {
-        // Ignore
-      }
-    }
+  const handleSpeedLevelChange = (level: ReflexSpeedLevel) => { setSpeedLevel(level); if (level !== "custom") setIsCustomPopoverOpen(false); persistLearningProgress({ speedLevel: level }); };
+  const handleCustomSecondsChange = (seconds: number) => { setCustomSeconds(seconds); persistLearningProgress({ customSeconds: seconds }); };
+  const handleTargetLevelChange = (level: HskLevel) => { setTargetLevel(level); persistLearningProgress({ targetLevel: level }); };
+  const saveUserData = (newStats: UserStats, newHistory: SessionResult[], newBestTimes: Record<string, number>) => {
+    setStats(newStats); setHistory(newHistory); setBestTimes(newBestTimes);
+    persistLearningProgress({ stats: newStats, history: newHistory, bestTimes: newBestTimes });
   };
-
-  const saveUserData = (
-    newStats: UserStats,
-    newHistory: SessionResult[],
-    newBestTimes: Record<string, number>
-  ) => {
-    setStats(newStats);
-    setHistory(newHistory);
-    setBestTimes(newBestTimes);
-    if (typeof window !== "undefined") {
-      try {
-        localStorage.setItem("reflex_zh_stats", JSON.stringify(newStats));
-        localStorage.setItem("reflex_zh_history", JSON.stringify(newHistory));
-        localStorage.setItem("reflex_zh_best_times", JSON.stringify(newBestTimes));
-      } catch {
-        // Ignore localStorage quota errors
-      }
-    }
-  };
-
   const handleSelectTopic = (topic: DrillTopic) => {
     setIsCustomPopoverOpen(false);
     setActiveTopic(topic);
@@ -341,6 +335,7 @@ export default function Home() {
     saveUserData(newStats, newHistory, newBestTimes);
     setCompletedResults(results);
     setIsDrillActive(false);
+    void markStudyPlanResourceCompleted("reflex", activeTopic.id, user?.id);
   };
 
   const handleCompleteVocab = (result: {
@@ -365,21 +360,11 @@ export default function Home() {
       },
     };
 
+    const nextStats: UserStats = { ...stats, totalSessionsCompleted: stats.totalSessionsCompleted + 1, totalQuestionsAnswered: stats.totalQuestionsAnswered + result.answeredCount, masteredPhrasesCount: stats.masteredPhrasesCount + newlyMastered };
     setVocabProgress(nextVocabProgress);
-    if (typeof window !== "undefined") {
-      try {
-        localStorage.setItem("reflex_zh_vocab_progress", JSON.stringify(nextVocabProgress));
-      } catch {
-        // Ignore
-      }
-    }
-
-    saveStatsOnly({
-      ...stats,
-      totalSessionsCompleted: stats.totalSessionsCompleted + 1,
-      totalQuestionsAnswered: stats.totalQuestionsAnswered + result.answeredCount,
-      masteredPhrasesCount: stats.masteredPhrasesCount + newlyMastered,
-    });
+    setStats(nextStats);
+    persistLearningProgress({ stats: nextStats, vocabProgress: nextVocabProgress });
+    void markStudyPlanResourceCompleted("vocab", result.deckId, user?.id);
   };
 
   const handleCompleteListening = (result: {
@@ -397,25 +382,11 @@ export default function Home() {
       },
     };
 
+    const nextStats: UserStats = { ...stats, totalSessionsCompleted: stats.totalSessionsCompleted + 1, totalQuestionsAnswered: stats.totalQuestionsAnswered + result.answeredCount, masteredPhrasesCount: stats.masteredPhrasesCount + (result.scorePercent >= 75 ? 2 : 1) };
     setListeningProgress(nextListeningProgress);
-    if (typeof window !== "undefined") {
-      try {
-        localStorage.setItem(
-          "reflex_zh_listening_progress",
-          JSON.stringify(nextListeningProgress)
-        );
-      } catch {
-        // Ignore
-      }
-    }
-
-    saveStatsOnly({
-      ...stats,
-      totalSessionsCompleted: stats.totalSessionsCompleted + 1,
-      totalQuestionsAnswered: stats.totalQuestionsAnswered + result.answeredCount,
-      masteredPhrasesCount:
-        stats.masteredPhrasesCount + (result.scorePercent >= 75 ? 2 : 1),
-    });
+    setStats(nextStats);
+    persistLearningProgress({ stats: nextStats, listeningProgress: nextListeningProgress });
+    void markStudyPlanResourceCompleted("listening", result.deckId, user?.id);
   };
 
   const handleRetry = () => {

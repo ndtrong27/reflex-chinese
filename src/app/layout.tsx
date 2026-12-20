@@ -66,6 +66,8 @@ export const metadata: Metadata = {
 
 import { ThemeProvider } from "@/context/ThemeContext";
 import { LanguageProvider } from "@/context/LanguageContext";
+import { AuthProvider } from "@/context/AuthContext";
+import { AuthModal } from "@/components/AuthModal";
 import { FeedbackWidget } from "@/components/FeedbackWidget";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
@@ -123,8 +125,11 @@ export default function RootLayout({
         />
         <ThemeProvider>
           <LanguageProvider>
-            {children}
-            <FeedbackWidget />
+            <AuthProvider>
+              {children}
+              <AuthModal />
+              <FeedbackWidget />
+            </AuthProvider>
           </LanguageProvider>
         </ThemeProvider>
         <Analytics />
