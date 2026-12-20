@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, Noto_Sans_SC, Geist_Mono } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
       "Xóa bỏ thói quen dịch nhẩm trong đầu. Luyện Phản xạ nói tiếng Trung, Từ vựng Pinyin/Hán-Việt và Nghe Dictation theo chuẩn HSK 1–6.",
     images: [
       {
-        url: "/cover.png",
+        url: "/cover.jpg",
         width: 1200,
         height: 630,
         alt: "ReflexChinese — All-in-One Chinese Reflex Training",
@@ -60,7 +60,7 @@ export const metadata: Metadata = {
     title: "ReflexChinese | Luyện Phản Xạ Tiếng Trung Chuẩn HSK 1–6",
     description:
       "Luyện Phản xạ nói tiếng Trung, Từ vựng Pinyin/Hán-Việt & Luyện nghe Dictation theo chuẩn HSK.",
-    images: ["/cover.png"],
+    images: ["/cover.jpg"],
   },
 };
 
