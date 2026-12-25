@@ -1,4 +1,4 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, Noto_Sans_SC, Geist_Mono } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
@@ -41,6 +41,9 @@ export const metadata: Metadata = {
     "luyện nghe tiếng trung dictation",
   ],
   authors: [{ name: "ReflexChinese Team" }],
+  verification: {
+    google: "4g02FR38vjUnDzmUzK5Gz_rfXYgVomOHMHNYmazRYJo",
+  },
   openGraph: {
     title: "ReflexChinese | Luyện Phản Xạ, Từ Vựng & Nghe Tiếng Trung Chuẩn HSK 1–6",
     description:
