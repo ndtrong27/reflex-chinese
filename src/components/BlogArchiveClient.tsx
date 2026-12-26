@@ -8,6 +8,7 @@ import { BLOG_UI_STRINGS, getLocalizedPost } from "@/lib/blogI18n";
 import { LanguageToggle } from "@/components/LanguageToggle";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { KunLogo } from "@/components/KunLogo";
+import { YouTubeLink } from "@/components/YouTubeLink";
 import { Clock, ArrowRight, BookOpen } from "lucide-react";
 
 interface BlogArchiveClientProps {
@@ -164,6 +165,7 @@ export const BlogArchiveClient: React.FC<BlogArchiveClientProps> = ({ posts }) =
         <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3">
           <span>{ui.footerCopyright}</span>
           <div className="flex items-center gap-4">
+            <YouTubeLink variant="footer-inline" placement="blog_archive_footer" />
             <Link
               href="/?utm_source=blog_archive&utm_medium=footer"
               className="hover:text-[#16A34A] dark:hover:text-[#4ADE80] hover:underline font-bold"

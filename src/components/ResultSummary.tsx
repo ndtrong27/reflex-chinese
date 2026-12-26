@@ -22,6 +22,7 @@ import {
 import { useLanguage } from "@/context/LanguageContext";
 import { speakChinese } from "@/lib/speech";
 import { CulturalStamp } from "@/components/CulturalStamp";
+import { YouTubeLink } from "@/components/YouTubeLink";
 
 interface ResultSummaryProps {
   topicTitle: string;
@@ -265,6 +266,9 @@ export const ResultSummary: React.FC<ResultSummaryProps> = ({
           ))}
         </div>
       </div>
+
+      {/* YouTube Channel Daily Practice CTA */}
+      <YouTubeLink variant="summary-card" placement="result_summary" className="mb-6" />
 
       {/* Footer Navigation Buttons */}
       <div className="flex flex-col sm:flex-row items-center justify-center gap-3">

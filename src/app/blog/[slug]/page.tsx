@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { getAllPosts, getPostBySlug } from "@/lib/blog";
 import { resolveBlogPracticeKit } from "@/data/blogPracticeMap";
 import { BlogDetailClient } from "@/components/BlogDetailClient";
+import { YOUTUBE_CHANNEL_URL } from "@/lib/socialLinks";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://reflexchinese.vercel.app";
 
@@ -74,11 +75,13 @@ export default async function BlogDetailPage({ params }: PageProps) {
       "@type": "Organization",
       name: "ReflexChinese",
       url: SITE_URL,
+      sameAs: [YOUTUBE_CHANNEL_URL],
     },
     publisher: {
       "@type": "Organization",
       name: "ReflexChinese",
       url: SITE_URL,
+      sameAs: [YOUTUBE_CHANNEL_URL],
     },
     mainEntityOfPage: `${SITE_URL}/blog/${post.slug}`,
   };

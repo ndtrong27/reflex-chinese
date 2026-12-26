@@ -10,6 +10,7 @@ import { ResultSummary } from "@/components/ResultSummary";
 import { PricingModal } from "@/components/PricingModal";
 import { StatsDrawer } from "@/components/StatsDrawer";
 import { KunLogo } from "@/components/KunLogo";
+import { YouTubeLink } from "@/components/YouTubeLink";
 import { VocabHub } from "@/components/vocab/VocabHub";
 import { VocabSession } from "@/components/vocab/VocabSession";
 import { ListeningHub } from "@/components/listening/ListeningHub";
@@ -751,7 +752,7 @@ export default function Home() {
           </div>
 
           {/* Center: Highlighted Reflex Guide Pill (clearly visible & avoids right floating feedback button) */}
-          <div className="flex justify-center">
+          <div className="flex flex-wrap items-center justify-center gap-2">
             <Link
               href="/blog"
               className="group inline-flex items-center gap-2 px-4 sm:px-5 py-1.5 sm:py-2 rounded-full bg-[#DBEAFE] dark:bg-blue-500/20 hover:bg-[#BFDBFE] dark:hover:bg-blue-500/30 border-2 border-[#93C5FD] dark:border-blue-400/40 border-b-[3px] border-b-[#60A5FA] dark:border-b-blue-500/60 active:translate-y-[1px] text-[#B91C1C] dark:text-[#93C5FD] font-extrabold text-xs sm:text-[13px] shadow-xs transition-all"
@@ -768,6 +769,7 @@ export default function Home() {
               </span>
               <ArrowRight className="w-3.5 h-3.5 text-[#DC2626] dark:text-[#60A5FA] transition-transform duration-150 group-hover:translate-x-0.5 shrink-0" />
             </Link>
+            <YouTubeLink variant="footer-pill" placement="home_footer" />
           </div>
 
           {/* Right spacer keeps center pill balanced & leaves clear room for floating feedback widget */}

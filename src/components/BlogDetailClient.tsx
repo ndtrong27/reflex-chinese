@@ -10,6 +10,7 @@ import { LanguageToggle } from "@/components/LanguageToggle";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { KunLogo } from "@/components/KunLogo";
 import { BlogPracticeWidget } from "@/components/BlogPracticeWidget";
+import { YouTubeLink } from "@/components/YouTubeLink";
 import {
   Clock,
   ArrowLeft,
@@ -123,6 +124,7 @@ export const BlogDetailClient: React.FC<BlogDetailClientProps> = ({
               <BrainCircuit className="w-4 h-4" />
               <span>{localizedPost.ctaButtonText}</span>
             </Link>
+            <YouTubeLink variant="cta-button" placement="blog_detail_cta" />
           </div>
         </section>
 
@@ -169,6 +171,7 @@ export const BlogDetailClient: React.FC<BlogDetailClientProps> = ({
         <div className="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3">
           <span>{ui.footerCopyright}</span>
           <div className="flex items-center gap-4">
+            <YouTubeLink variant="footer-inline" placement="blog_detail_footer" />
             <Link href="/blog" className="hover:text-[#16A34A] dark:hover:text-[#4ADE80] hover:underline">
               {ui.footerLibrary}
             </Link>
